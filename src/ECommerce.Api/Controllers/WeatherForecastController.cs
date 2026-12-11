@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Ecommerce.Api.Controllers;
+namespace ECommerce.Api.Controllers;
 
 [ApiController]
 [Route("[controller]")]

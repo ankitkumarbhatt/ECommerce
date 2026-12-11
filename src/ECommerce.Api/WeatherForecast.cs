@@ -1,4 +1,4 @@
-namespace Ecommerce.Api;
+namespace ECommerce.Api;
 
 public class WeatherForecast
 {
