@@ -1,11 +1,44 @@
-@ECommerce.Api_HostAddress = http://localhost:5127
+@baseUrl = http://localhost:5127
 
-GET {{ECommerce.Api_HostAddress}}/openapi/v1.json
-Accept: application/json
+### Get all
+GET {{baseUrl}}/api/products
 
-###
+### Create
+POST {{baseUrl}}/api/products
+Content-Type: application/json
 
-GET {{ECommerce.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "name": "Wireless Mouse",
+  "description": "2.4GHz ergonomic mouse",
+  "price": 799.00,
+  "stockQuantity": 50
+}
 
-###
+### Get by id
+GET {{baseUrl}}/api/products/2
+
+### Update
+PUT {{baseUrl}}/api/products/2
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Pro",
+  "description": "Silent clicks",
+  "price": 999.00,
+  "stockQuantity": 40
+}
+
+### Validation fail (400 aana chahiye)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": 0
+}
+
+### Delete
+DELETE {{baseUrl}}/api/products/1
+
+### Not found (404 aana chahiye)
+GET {{baseUrl}}/api/products/999
