@@ -27,6 +27,14 @@ namespace ECommerce.Api.Repositories
                 .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         }
 
+        public async Task<bool> SkuExistsAsync(string sku, int? excludeProductId = null, CancellationToken cancellationToken = default)
+        {
+            return await _context.Products
+                .AnyAsync(p => p.Sku == sku
+                            && (excludeProductId == null || p.Id != excludeProductId),
+                          cancellationToken);
+        }
+
         public async Task AddAsync(Product product, CancellationToken cancellationToken = default)
         {
             _context.Products.Add(product);

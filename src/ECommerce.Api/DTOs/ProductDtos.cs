@@ -10,6 +10,7 @@ namespace ECommerce.Api.DTOs
         public decimal Price { get; init; }
         public int StockQuantity { get; init; }
         public DateTime CreatedAt { get; init; }
+        public string SKU { get; init; } = string.Empty;
     }
 
     public record CreateProductDto
@@ -26,6 +27,9 @@ namespace ECommerce.Api.DTOs
 
         [Range(0, int.MaxValue)]
         public int StockQuantity { get; init; }
+
+        [Required]
+        public string Sku { get; init; } = string.Empty;
     }
 
     public record UpdateProductDto
@@ -42,5 +46,8 @@ namespace ECommerce.Api.DTOs
 
         [Range(0, int.MaxValue)]
         public int StockQuantity { get; init; }
+
+        [Required]
+        public string Sku { get; init; } = string.Empty;
     }
 }

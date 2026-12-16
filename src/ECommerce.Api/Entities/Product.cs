@@ -1,4 +1,6 @@
-﻿namespace ECommerce.Api.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ECommerce.Api.Entities
 {
     public class Product
     {
@@ -9,5 +11,6 @@
         public int StockQuantity { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
+        public string Sku { get; set; } = string.Empty;
     }
 }

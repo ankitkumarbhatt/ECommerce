@@ -12,7 +12,8 @@ namespace ECommerce.Api.Mappings
             Description = product.Description,
             Price = product.Price,
             StockQuantity = product.StockQuantity,
-            CreatedAt = product.CreatedAt
+            CreatedAt = product.CreatedAt,
+            SKU = product.Sku
         };
 
         public static Product ToEntity(this CreateProductDto dto) => new()
@@ -21,7 +22,8 @@ namespace ECommerce.Api.Mappings
             Description = dto.Description,
             Price = dto.Price,
             StockQuantity = dto.StockQuantity,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow,
+            Sku = dto.Sku
         };
 
         public static void ApplyUpdate(this Product product, UpdateProductDto dto)
@@ -31,6 +33,7 @@ namespace ECommerce.Api.Mappings
             product.Price = dto.Price;
             product.StockQuantity = dto.StockQuantity;
             product.UpdatedAt = DateTime.UtcNow;
+            product.Sku = dto.Sku;
         }
     }
 }

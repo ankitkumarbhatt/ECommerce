@@ -24,6 +24,13 @@ namespace ECommerce.Api.Data
 
                 entity.Property(p => p.Price)
                       .HasPrecision(18, 2);
+                
+                entity.Property(p => p.Sku)
+                      .IsRequired()
+                      .HasMaxLength(50);
+
+                entity.HasIndex(p => p.Sku)
+                      .IsUnique();
             });
         }
     }

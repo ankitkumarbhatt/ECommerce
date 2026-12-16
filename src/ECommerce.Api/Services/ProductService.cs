@@ -1,6 +1,8 @@
 ﻿using ECommerce.Api.DTOs;
+using ECommerce.Api.Exceptions;
 using ECommerce.Api.Mappings;
 using ECommerce.Api.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.Api.Services
 {
@@ -24,10 +26,12 @@ namespace ECommerce.Api.Services
             var product = await _repository.GetByIdAsync(id, cancellationToken);
             return product?.ToDto();
         }
-
+        
         public async Task<ProductDto> CreateAsync(CreateProductDto dto, CancellationToken cancellationToken = default)
         {
             var product = dto.ToEntity();
+            if (await _repository.SkuExistsAsync(dto.Sku, cancellationToken: cancellationToken))
+                throw new DuplicateSkuException(dto.Sku);
             await _repository.AddAsync(product, cancellationToken);
             return product.ToDto();
         }
@@ -37,6 +41,9 @@ namespace ECommerce.Api.Services
             var product = await _repository.GetByIdAsync(id, cancellationToken);
             if (product is null)
                 return false;
+
+            if (await _repository.SkuExistsAsync(dto.Sku, excludeProductId: id, cancellationToken: cancellationToken))
+                throw new DuplicateSkuException(dto.Sku);
 
             product.ApplyUpdate(dto);
             await _repository.UpdateAsync(product, cancellationToken);

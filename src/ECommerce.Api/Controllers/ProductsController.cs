@@ -1,5 +1,7 @@
 ﻿using ECommerce.Api.DTOs;
+using ECommerce.Api.Exceptions;
 using ECommerce.Api.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.Api.Controllers
@@ -38,19 +40,41 @@ namespace ECommerce.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<ProductDto>> Create(CreateProductDto dto, CancellationToken cancellationToken)
         {
-            var created = await _productService.CreateAsync(dto, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            try
+            {
+                var created = await _productService.CreateAsync(dto, cancellationToken);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (DuplicateSkuException ex)
+            {
+                return Problem(
+                        title: "Duplicate SKU",
+                        detail: ex.Message,
+                        statusCode: StatusCodes.Status409Conflict
+                    );
+            }
         }
 
         // PUT api/products/5
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, UpdateProductDto dto, CancellationToken cancellationToken)
         {
-            var updated = await _productService.UpdateAsync(id, dto, cancellationToken);
-            if (!updated)
-                return NotFound();
+            try
+            {
+                var updated = await _productService.UpdateAsync(id, dto, cancellationToken);
+                if (!updated)
+                    return NotFound();
 
-            return NoContent();
+                return NoContent();
+            }
+            catch(DuplicateSkuException ex)
+            {
+                return Problem(
+                        title: "Duplicate SKU",
+                        detail: ex.Message,
+                        statusCode: StatusCodes.Status409Conflict
+                    );
+            }
         }
 
         // DELETE api/products/5

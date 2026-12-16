@@ -11,7 +11,8 @@ Content-Type: application/json
   "name": "Wireless Mouse",
   "description": "2.4GHz ergonomic mouse",
   "price": 799.00,
-  "stockQuantity": 50
+  "stockQuantity": 50,
+  "sku": "MOU-001"
 }
 
 ### Get by id
@@ -25,7 +26,8 @@ Content-Type: application/json
   "name": "Wireless Mouse Pro",
   "description": "Silent clicks",
   "price": 999.00,
-  "stockQuantity": 40
+  "stockQuantity": 40,
+  "sku": "MOU-001"
 }
 
 ### Validation fail (400 aana chahiye)
@@ -42,3 +44,14 @@ DELETE {{baseUrl}}/api/products/1
 
 ### Not found (404 aana chahiye)
 GET {{baseUrl}}/api/products/999
+
+### Duplicate SKU (409 aana chahiye)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Another Mouse",
+  "sku": "MOU-001",
+  "price": 499.00,
+  "stockQuantity": 10
+}
