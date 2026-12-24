@@ -3,6 +3,7 @@ using System;
 using ECommerce.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -11,44 +12,58 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ECommerce.Api.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261215173545_InitialCreate")]
-partial class _20261215173545_InitialCreate
+[Migration("20261216094722_InitialCreate")]
+partial class _20261216094722_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 128);
+
+        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
         modelBuilder.Entity("ECommerce.Api.Entities.Product", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime2");
 
                 b.Property<string>("Description")
                     .HasMaxLength(2000)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(2000)");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(200)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(200)");
 
                 b.Property<decimal>("Price")
                     .HasPrecision(18, 2)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("Sku")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
                 b.Property<int>("StockQuantity")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.Property<DateTime?>("UpdatedAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime2");
 
                 b.HasKey("Id");
+
+                b.HasIndex("Sku")
+                    .IsUnique();
 
                 b.ToTable("Products");
             });
